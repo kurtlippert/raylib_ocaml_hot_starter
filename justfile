@@ -6,4 +6,6 @@ watch:
 
 # Run the game (dev purposes generally)
 dev:
+    dune clean
+    dune build
     _build/default/main/main.exe
