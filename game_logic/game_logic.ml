@@ -13,7 +13,7 @@ module Logic = struct
   let draw s =
     begin_drawing ();
     clear_background Color.raywhite;
-    draw_text "Hot Reload Demo!" 200 200 20 Color.black;
+    draw_text "Hot Reload Demo! - EDIT" 200 200 20 Color.black;
     draw_circle (int_of_float s.x) (int_of_float s.y) 20. Color.red;
     end_drawing ()
 end

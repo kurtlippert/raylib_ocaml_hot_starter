@@ -25,11 +25,14 @@ let () =
        let st = Unix.stat cmxs_path in
        if st.st_mtime > !last_mtime then begin
          last_mtime := st.st_mtime;
-         Printf.printf "Detected change, reloading game logic...\n%!";
+         (* Printf.printf "Detected change, reloading game logic...\n%!"; *)
          try
+           (* preserve opaque state across the reload *)
+           let prev_state = !state in
            logic_module := load_logic cmxs_path;
-           let module L = (val !logic_module : GameLogic) in
-           state := Obj.repr (L.init ())  (* reinit opaque state *)
+           (* keep prev_state rather than reinitializing:
+              state stays as Obj.repr of the previous module's state *)
+           state := prev_state
          with Dynlink.Error err ->
            Printf.eprintf "Reload failed: %s\n%!" (Dynlink.error_message err)
        end
