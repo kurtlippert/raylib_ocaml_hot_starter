@@ -1,0 +1,6 @@
+(library
+ (name game_logic)
+ (modules game_logic)
+ (libraries raylib dynlink unix game_logic_intf)
+ (modes native)
+ (wrapped false))

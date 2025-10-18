@@ -1,0 +1,4 @@
+(executable
+ (name main)
+ (modules main game_logic_loader)
+ (libraries raylib dynlink unix game_logic_intf))
