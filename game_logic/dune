@@ -1,6 +1,7 @@
 (library
  (name game_logic)
  (modules game_logic)
- (libraries raylib dynlink unix game_logic_intf)
+ (preprocess (pps ppx_deriving_yojson))
+ (libraries raylib dynlink unix game_logic_intf yojson ppx_deriving_yojson.runtime)
  (modes native)
  (wrapped false))
