@@ -1,5 +1,5 @@
 open Raylib
-open Game_logic_intf
+open Game_interface
 open Yojson.Safe.Util
 
 module Logic = struct
@@ -27,8 +27,10 @@ module Logic = struct
   let draw s =
     begin_drawing ();
     clear_background Color.raywhite;
+    draw_text (Printf.sprintf "Id: %i" s.id) 20 20 20 Color.black;
+    draw_text (Printf.sprintf "Time: %i" s.time) 20 40 20 Color.black;
     draw_text "Hot Reload Demo!" 200 200 20 Color.black;
-    draw_circle (int_of_float s.position.x) (int_of_float s.position.y) 20. Color.blue;
+    draw_circle (int_of_float s.position.x) (int_of_float s.position.y) 20. Color.red;
     end_drawing ()
 
   (* Export as {"version":N, "state": <state-json>} *)
@@ -56,6 +58,6 @@ module Logic = struct
 end
 
 let () =
-  match !Game_logic_intf.current_register with
-  | Some register -> register (module Logic : GameLogic)
+  match !Game_interface.current_register with
+  | Some register -> register (module Logic : Game)
   | None -> prerr_endline "⚠️ No host loader found to register with!"

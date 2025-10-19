@@ -1,6 +1,6 @@
 open Raylib
-open Game_logic_loader
-open Game_logic_intf
+open Game_loader
+open Game_interface
 
 (* Force-link a minimal Yojson symbol into the host so dynlinked plugins can resolve Yojson *)
 let () = try ignore (Yojson.Safe.to_string `Null) with _ -> ()
@@ -18,11 +18,11 @@ let () =
   set_target_fps 60;
 
   (* Load initial logic *)
-  let cmxs_path = "_build/default/game_logic/game_logic.cmxs" in
+  let cmxs_path = "_build/default/game/game.cmxs" in
   let logic_module =
-    ref (load_logic "_build/default/game_logic/game_logic.cmxs")
+    ref (load_logic cmxs_path)
   in
-  let module L = (val !logic_module : GameLogic) in
+  let module L = (val !logic_module : Game) in
   let logic_version = ref L.version in
   let state = ref (Obj.repr (L.init ())) in
 
@@ -39,7 +39,7 @@ let () =
          (* Printf.printf "Detected change, reloading game logic...\n%!"; *)
          try
            (* 1) ask the old module to export a neutral representation *)
-           let module Old = (val !logic_module : GameLogic) in
+           let module Old = (val !logic_module : Game) in
            let serialized =
              try
                let s_old = (Obj.obj !state : Old.state) in
@@ -50,7 +50,7 @@ let () =
 
            (* 2) load the new module *)
            logic_module := load_logic cmxs_path;
-           let module New = (val !logic_module : GameLogic) in
+           let module New = (val !logic_module : Game) in
            (* 3) ask the new module to import the serialized state; fallback to init() *)
            (match New.import_state serialized with
            | Some migrated -> state := Obj.repr migrated
@@ -61,7 +61,7 @@ let () =
            Printf.eprintf "Reload failed: %s\n%!" (Dynlink.error_message err))
      with Unix.Unix_error _ -> ());
 
-    let module L = (val !logic_module : GameLogic) in
+    let module L = (val !logic_module : Game) in
     let s = Obj.obj !state in
     L.update s;
     L.draw s

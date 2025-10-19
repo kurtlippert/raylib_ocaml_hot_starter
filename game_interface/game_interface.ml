@@ -1,9 +1,8 @@
-module type GameLogic = sig
+module type Game = sig
   type state
 
-  (* module version number, bump this when you change the state's shape *)
+  (* running state version; bumped automatically during state changes *)
   val version : int
-
   val init : unit -> state
   val update : state -> unit
   val draw : state -> unit
@@ -16,5 +15,6 @@ module type GameLogic = sig
   val import_state : string -> state option
 end
 
-(* Global registry hook shared across dynlinked modules *)
-let current_register : ((module GameLogic) -> unit) option ref = ref None
+(* Global registry hook shared across dynlinked modules.
+   NOTE: dont understand this yet. AI genned this *)
+let current_register : ((module Game) -> unit) option ref = ref None

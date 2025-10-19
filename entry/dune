@@ -1,0 +1,6 @@
+(executable
+ (name entry)
+ (modules entry game_loader)
+ (libraries raylib dynlink unix game_interface yojson ppx_deriving_yojson.runtime)
+ (modes native))
+

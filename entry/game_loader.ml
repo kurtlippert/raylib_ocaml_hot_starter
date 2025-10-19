@@ -1,14 +1,14 @@
-open Game_logic_intf
+open Game_interface
 
-let registry : (module GameLogic) option ref = ref None
+let registry : (module Game) option ref = ref None
 
-let register (m : (module GameLogic)) =
+let register (m : (module Game)) =
   registry := Some m
 
-let get_registered () : (module GameLogic) =
+let get_registered () : (module Game) =
   match !registry with
   | Some m -> m
-  | None -> failwith "No game logic registered"
+  | None -> failwith "No game registered"
 
 let copy_file src dst =
   let ic = open_in_bin src in
@@ -18,8 +18,8 @@ let copy_file src dst =
   close_in ic;
   close_out oc
 
-let load_logic path : (module GameLogic) =
-  Game_logic_intf.current_register := Some register;  (* 👈 make it visible to plugin *)
+let load_logic path : (module Game) =
+  Game_interface.current_register := Some register;  (* make it visible to plugin *)
 
   let unique_path = Printf.sprintf "%s_%f.cmxs" path (Unix.gettimeofday ()) in
   copy_file path unique_path;
