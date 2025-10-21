@@ -14,17 +14,16 @@ let () =
   with _ -> ()
 
 let () =
+  (* raylib startup config *)
   init_window 800 600 "Raylib OCaml Hot Reload";
   set_target_fps 60;
 
   (* Load initial logic *)
-  let cmxs_path = "_build/default/game/game.cmxs" in
-  let logic_module =
-    ref (load_logic cmxs_path)
-  in
-  let module L = (val !logic_module : Game) in
-  let logic_version = ref L.version in
-  let state = ref (Obj.repr (L.init ())) in
+  let cmxs_path = "_build/default/my_game/my_game.cmxs" in
+  let game_ref = ref (load_game cmxs_path) in
+  let module GameModule = (val !game_ref : Game) in
+  let game_version_ref = ref GameModule.version in
+  let state = ref (Obj.repr (GameModule.init ())) in
 
   (* track file modification time *)
   let last_mtime = try (Unix.stat cmxs_path).st_mtime with _ -> 0.0 in
@@ -36,10 +35,9 @@ let () =
        let st = Unix.stat cmxs_path in
        if st.st_mtime > !last_mtime then (
          last_mtime := st.st_mtime;
-         (* Printf.printf "Detected change, reloading game logic...\n%!"; *)
          try
-           (* 1) ask the old module to export a neutral representation *)
-           let module Old = (val !logic_module : Game) in
+           (* 1. ask the old module to export a neutral representation *)
+           let module Old = (val !game_ref : Game) in
            let serialized =
              try
                let s_old = (Obj.obj !state : Old.state) in
@@ -48,23 +46,22 @@ let () =
                "" (* if export fails, pass empty string and fall back to init *)
            in
 
-           (* 2) load the new module *)
-           logic_module := load_logic cmxs_path;
-           let module New = (val !logic_module : Game) in
-           (* 3) ask the new module to import the serialized state; fallback to init() *)
+           (* 2. load the new module *)
+           game_ref := load_game cmxs_path;
+           let module New = (val !game_ref : Game) in
            (match New.import_state serialized with
            | Some migrated -> state := Obj.repr migrated
            | None -> state := Obj.repr (New.init ()));
 
-           logic_version := New.version
+           game_version_ref := New.version
          with Dynlink.Error err ->
            Printf.eprintf "Reload failed: %s\n%!" (Dynlink.error_message err))
      with Unix.Unix_error _ -> ());
 
-    let module L = (val !logic_module : Game) in
-    let s = Obj.obj !state in
-    L.update s;
-    L.draw s
+    let module GameModule = (val !game_ref : Game) in
+    let new_state = Obj.obj !state in
+    GameModule.update new_state;
+    GameModule.draw new_state
   done;
 
   close_window ()

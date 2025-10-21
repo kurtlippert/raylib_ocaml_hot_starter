@@ -18,7 +18,7 @@ let copy_file src dst =
   close_in ic;
   close_out oc
 
-let load_logic path : (module Game) =
+let load_game path : (module Game) =
   Game_interface.current_register := Some register;  (* make it visible to plugin *)
 
   let unique_path = Printf.sprintf "%s_%f.cmxs" path (Unix.gettimeofday ()) in

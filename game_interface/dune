@@ -1,3 +1,4 @@
 (library
  (name game_interface)
+ (public_name my_game.game_interface)
  (modules game_interface))

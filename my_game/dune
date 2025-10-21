@@ -1,0 +1,8 @@
+(include_subdirs unqualified)
+
+(library
+ (name my_game)
+ (public_name my_game)
+ (preprocess (pps ppx_deriving_yojson))
+ (libraries yojson ppx_deriving_yojson.runtime raylib dynlink unix game_interface)
+ (wrapped false))
