@@ -2,7 +2,7 @@ open State
 
 let update (s : state) =
   s.position.x <- s.position.x +. 1.;
-  if s.position.x > 800. then s.position.x <- 0.;
+  if s.position.x > 400. then s.position.x <- 0.;
 
   let dt = Raylib.get_frame_time() in
   let fps = Raylib.get_fps() in

@@ -5,6 +5,9 @@ Starter raylib + ocaml project with hot reloading
 should inject new values into the game state without reinitializing it (hot-reload).
 - Modifying anything in [state.ml](./my_game/state/state.ml) will reset the game state to it's default values, but shouldnt close the game window (live-reload).
 
+## Demo
+![Ocaml Raylib Hot Demo](ocaml_raylib_hot_demo.gif)
+
 ## Setup
 All instances of `my_game` should be replaced by the name of your game:  
 - [my_game.opam](./my_game.opam)

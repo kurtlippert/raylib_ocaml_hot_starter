@@ -15,7 +15,7 @@ let () =
 
 let () =
   (* raylib startup config *)
-  init_window 800 600 "Raylib OCaml Hot Reload";
+  init_window 400 300 "Raylib OCaml Hot Reload";
   set_target_fps 60;
 
   (* Load initial logic *)
