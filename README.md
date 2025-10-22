@@ -8,17 +8,6 @@ should inject new values into the game state without reinitializing it (hot-relo
 ## Demo
 ![Ocaml Raylib Hot Demo](ocaml_raylib_hot_demo.gif)
 
-## Setup
-All instances of `my_game` should be replaced by the name of your game:  
-- [my_game.opam](./my_game.opam)
-- [my_game](./my_game/) (main project folder)
-- [my_game.ml](./my_game/my_game.ml)
-- [my_game/dune](./my_game/dune) (contains instances of `my_game`)
-- `MyGame` module name in [my_game.ml](./my_game/my_game.ml) (lines 5, 62)
-- [justfile](./justfile) (contains instances of `my_game`)
-- [entry.ml](./entry/entry.ml) (change `cxms` value from `../my_game` to name of your game)
-- [dune-project](./dune-project) (contains `my_game` instances)
-
 ## Run
 > **NOTE:** Uses [justfile](https://github.com/casey/just)  
 
@@ -35,5 +24,5 @@ All instances of `my_game` should be replaced by the name of your game:
    ```
 
 ## Caveats / TODOs
-- [ ] Script to automatically rename all the things in the [Setup](#setup)
 - [ ] Fix issue where certain changes will cause the hot-reloading to fail (though I've yet to nail down the cause)
+- [ ] Test with larger project to load test
